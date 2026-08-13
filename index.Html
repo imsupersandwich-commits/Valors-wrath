@@ -1,0 +1,60 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Valors of War</title>
+    <style>
+        body { background: #1a1a1a; color: #f0e68c; font-family: monospace; text-align: center; padding: 20px; }
+        #game-box { border: 2px solid #8b0000; padding: 20px; max-width: 500px; margin: 0 auto; background: #2b2b2b; }
+        button { background: #8b0000; color: white; border: none; padding: 10px 20px; margin: 5px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #a52a2a; }
+    </style>
+</head>
+<body>
+    <div id="game-box">
+        <h1>⚔️ Valors of War ⚔️</h1>
+        <p id="log">Welcome, Commander. Build your army and claim victory!</p>
+        <p><strong>Gold:</strong> <span id="gold">100</span> | <strong>Knights:</strong> <span id="knights">5</span></p>
+        <button onclick="recruit()">Recruit Knight (20 Gold)</button>
+        <button onclick="battle()">Battle Enemy Castle</button>
+    </div>
+
+    <script>
+        let gold = 100;
+        let knights = 5;
+
+        function update() {
+            document.getElementById('gold').innerText = gold;
+            document.getElementById('knights').innerText = knights;
+        }
+
+        function recruit() {
+            if (gold >= 20) {
+                gold -= 20;
+                knights++;
+                document.getElementById('log').innerText = "You recruited a brave knight!";
+                update();
+            } else {
+                document.getElementById('log').innerText = "Not enough gold!";
+            }
+        }
+
+        function battle() {
+            if (knights <= 0) {
+                document.getElementById('log').innerText = "You have no knights to fight!";
+                return;
+            }
+            let enemyPower = Math.floor(Math.random() * 10) + 1;
+            if (knights >= enemyPower) {
+                let reward = enemyPower * 15;
+                gold += reward;
+                document.getElementById('log').innerText = `Victory! You defeated enemy forces and looted ${reward} gold!`;
+            } else {
+                knights--;
+                document.getElementById('log').innerText = "Defeat! You lost a knight in battle.";
+            }
+            update();
+        }
+    </script>
+</body>
+</html>
